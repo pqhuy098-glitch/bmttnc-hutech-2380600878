@@ -31,5 +31,8 @@ class RSACipher:
     def sign(self, message, key):
         return rsa.sign(message.encode('utf-8'), key, 'SHA-256')
 
-    def verify(self, message, signature , key):
-        return rsa.verify(message.encode('utf-8'), signature, key) == 'SHA-256'
+    def verify(self, message, signature, key):
+        try:
+            return rsa.verify(message.encode('utf-8'), signature, key) == 'SHA-256'
+        except (rsa.VerificationError, ValueError, TypeError):
+            return False
