@@ -28,7 +28,7 @@ class MyApp(QMainWindow):
                 data = client_socket.recv(1024)
                 if not data:
                     break
-                self.log_signal.emit(f"Received from client: {data.decode('utf-8')}")
+                self.ui.plainTextEdit.appendPlainText(f"Received from client: {data.decode('utf-8')}")
 
                 # Broadcast received message to all clients
                 for client in self.clients:
